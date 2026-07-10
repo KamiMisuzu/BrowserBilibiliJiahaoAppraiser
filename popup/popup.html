@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B站评论区标签助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>评论区标签助手</h1>
+    <label class="switch">
+      <input type="checkbox" id="enabled">
+      <span>启用</span>
+    </label>
+  </header>
+
+  <section class="panel">
+    <h2>评论成分鉴定</h2>
+    <label class="row">
+      <input type="checkbox" id="tagByComment" checked>
+      <span>根据评论内容匹配嘉豪成分标签（100种）</span>
+    </label>
+  </section>
+
+  <section class="panel">
+    <h2>性别标签</h2>
+    <label class="row">
+      <input type="checkbox" id="tagByGender">
+      <span>按性别自动打标签（男=不明所以嘉豪，女=不明所以嘉欣）</span>
+    </label>
+    <label class="row">
+      <span>男性标签</span>
+      <input type="text" id="maleTag" maxlength="12">
+    </label>
+    <label class="row">
+      <span>女性标签</span>
+      <input type="text" id="femaleTag" maxlength="12">
+    </label>
+    <label class="row">
+      <input type="checkbox" id="fetchProfile">
+      <span>通过 card 接口获取性别（保密时用昵称猜测）</span>
+    </label>
+  </section>
+
+  <section class="panel">
+    <h2>通用设置</h2>
+    <label class="row">
+      <input type="checkbox" id="tagEveryone">
+      <span>给所有评论用户打标签</span>
+    </label>
+    <label class="row">
+      <input type="checkbox" id="showDefaultTag">
+      <span>性别保密或未知时默认显示男性标签</span>
+    </label>
+    <label class="row">
+      <span>默认标签</span>
+      <input type="text" id="defaultTag" maxlength="12">
+    </label>
+    <label class="row">
+      <span>请求间隔 (ms)</span>
+      <input type="number" id="requestInterval" min="100" max="2000" step="100">
+    </label>
+  </section>
+
+  <section class="panel">
+    <h2>昵称/关键词规则</h2>
+    <div id="rulesList"></div>
+    <button id="addRule" class="btn secondary">+ 添加规则</button>
+  </section>
+
+  <section class="panel">
+    <h2>UID 精确匹配</h2>
+    <p class="hint">格式：UID=标签名，每行一条</p>
+    <textarea id="uidTags" rows="5" placeholder="3546731887200460=嘉豪&#10;123456=好友"></textarea>
+  </section>
+
+  <footer>
+    <button id="save" class="btn primary">保存设置</button>
+    <span id="status"></span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

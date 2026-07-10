@@ -1,0 +1,22 @@
+.ij-tag-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+  flex-wrap: wrap;
+}
+
+.ij-tag {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--ij-tag-color, #5477cc);
+  background: var(--ij-tag-bg, rgba(84, 119, 204, 0.25));
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+}
